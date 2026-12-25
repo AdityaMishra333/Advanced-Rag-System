@@ -1,3 +1,5 @@
+import re
+
 with open("dataset/sherlock_holmes.txt", "r", encoding="utf-8") as file:
     text = file.read()
 
@@ -20,6 +22,40 @@ for i in clean:
         continue
     more_clean.append(i)
 
-print(more_clean[:3])
-print(more_clean[-1])
-print(len(more_clean))
+group = ""
+chapter_division = []
+
+for i in more_clean:
+    if i.isupper() and not i.startswith(('"')):
+        group = i
+        continue
+    
+    chapter_division.append({"group" : group, "text" : i})
+
+pieces = []
+for i in chapter_division:
+    if len(i["text"].split()) >= 100:
+        for j in re.split(r"(?<=[.!?]) ", i["text"]):
+            pieces.append({"group": i["group"], "text": j})
+    else:
+        pieces.append(i)
+
+print(len(pieces))
+
+chunks = []
+current = ""
+
+group = pieces[0]["group"]
+
+for i in pieces:
+    if i["group"] != group or len(current.split()) >= 200:
+        chunks.append({"group" : group, "text" : current.strip()})
+        current = ""
+        group = i["group"]
+    current = current + " " + i["text"]
+
+chunks.append({"group": group, "text": current.strip()})
+
+print(chunks[0])
+print(chunks[-1])
+print(len(chunks))
