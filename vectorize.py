@@ -1,4 +1,9 @@
+import json
+import numpy as np
 import re
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 
 with open("dataset/sherlock_holmes.txt", "r", encoding="utf-8") as file:
     text = file.read()
@@ -56,6 +61,16 @@ for i in pieces:
 
 chunks.append({"group": group, "text": current.strip()})
 
-print(chunks[0])
-print(chunks[-1])
-print(len(chunks))
+texts = []
+
+for i in chunks:
+    texts.append(i["text"])
+
+vectors = model.encode(texts)
+
+np.save("storage/vectors.npy", vectors)
+with open("storage/chunks.json", "w", encoding="utf-8") as f:
+    json.dump(chunks, f)
+
+print(vectors.shape)
+print(vectors[-1].shape)
