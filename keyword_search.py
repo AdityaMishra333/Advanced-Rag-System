@@ -2,26 +2,39 @@ import json
 import re
 import numpy as np
 import string
-# from rank_bm25 import BM25Okapi
 
-with open("evals.json", "r", encoding="utf-8") as f:
-    ques = json.load(f)
+with open("storage/chunks.json", "r", encoding="utf-8") as f:
+    chunks = json.load(f)
 
-text = ques[0]["question"]
-print(text)
+def keyword_search(question):
+    
+    split_texts = question.split()
+    print(split_texts)
 
-split_texts = text.split()
-print(split_texts)
+    buzzwords = {"who", "what", "how", "where", "when", "why", "which",
+        "was", "were", "is", "are", "did", "do", "does",
+        "the", "a", "an", "of", "to", "in",
+        "his", "her", "he", "she", "it", "given", "really",}
 
-buzzwords = {"who", "what", "how", "where", "when", "why", "which",
-    "was", "were", "is", "are", "did", "do", "does",
-    "the", "a", "an", "of", "to", "in",
-    "his", "her", "he", "she", "it", "given", "really",}
+    rare_words = []
+    for i in split_texts:
+        word = i.strip(string.punctuation).lower()
+        if word and word not in buzzwords:
+            rare_words.append(word)
 
-rare_words = []
-for i in split_texts:
-    word = i.strip(string.punctuation).lower()
-    if word and word not in buzzwords:
-        rare_words.append(word)
+    
 
-print(rare_words)
+    scores = []
+
+    for i in chunks:
+        score = 0
+        for j in i["text"].replace("--", " ").split():
+            word = j.strip(string.punctuation).lower()
+            if word in rare_words:
+                score += 1
+        scores.append(score)
+
+    top = np.argsort(scores)[::-1][:5]
+    
+
+    return(top)

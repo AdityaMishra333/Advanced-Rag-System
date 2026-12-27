@@ -1,6 +1,7 @@
 import json
 import numpy as np
 from sentence_transformers import SentenceTransformer
+from keyword_search import keyword_search
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 
@@ -16,11 +17,7 @@ hits = 0
 
 for i in ques:
 
-    ques_vector = model.encode(i["question"])
-
-    scores =  vectors @ ques_vector
-    top = np.argsort(scores)[::-1][:5]
-
+    top = keyword_search(i["question"])
     found = False
 
     for f in top:
