@@ -1,0 +1,7 @@
+first eval : 
+What killed Dr. Roylott? False
+What work was Jabez Wilson given? False
+Which secret society sent the orange pips? True
+How did Hosmer Angel hide his eyes? True
+Who was the beggar Hugh Boone really? False
+total hits :  2

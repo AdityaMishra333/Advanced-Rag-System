@@ -2,7 +2,7 @@ from sentence_transformers import SentenceTransformer
 import numpy as np
 import json
 from dotenv import load_dotenv
-from smolagents import CodeAgent, OpenAIServerModel, tool
+from smolagents import OpenAIServerModel
 import os
 
 load_dotenv()
