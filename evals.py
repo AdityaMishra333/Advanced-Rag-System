@@ -17,7 +17,7 @@ hits = 0
 
 for i in ques:
 
-    top = keyword_search(i["question"])
+    top = keyword_search(i["question"])[:5]
     found = False
 
     for f in top:

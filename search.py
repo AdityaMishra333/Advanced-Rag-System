@@ -1,9 +1,8 @@
-from sentence_transformers import SentenceTransformer
-import numpy as np
 import json
 from dotenv import load_dotenv
 from smolagents import OpenAIServerModel
 import os
+from vector_search import vector_search
 
 load_dotenv()
 
@@ -11,9 +10,9 @@ llm = OpenAIServerModel(
     model_id="qwen/qwen3.8-27b",
     api_base="https://api.groq.com/openai/v1",
     api_key=os.environ["GROQ_API_KEY"],
+    max_tokens=300,
+    reasoning_effort="none",
 )
-
-model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 
 system_prompt = """Answer only from the context given below.
 Do not use your own knowledge.
@@ -25,18 +24,13 @@ print("Advanced RAG System \n")
 with open("storage/chunks.json", "r", encoding="utf-8") as f:
     chunks = json.load(f)
 
-vectors = np.load("storage/vectors.npy")
-
 while(1):
     ques = input("\n Ask a question (or type exit) : ")
 
     if ques.lower() == "exit":
         break
 
-    ques_vector = model.encode(ques)
-
-    scores =  vectors @ ques_vector
-    top = np.argsort(scores)[::-1][:5]
+    top = vector_search(ques)[:5]
 
     context = ""
 
