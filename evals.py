@@ -1,7 +1,7 @@
 import json
 import numpy as np
 from sentence_transformers import SentenceTransformer
-from keyword_search import keyword_search
+from search_techniques.hybrid_search import hybrid_search
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 
@@ -10,14 +10,14 @@ with open("storage/chunks.json", "r", encoding="utf-8") as f:
 
 vectors = np.load("storage/vectors.npy")
 
-with open("evals.json", "r", encoding="utf-8") as f:
+with open("evals&rubrics/evals.json", "r", encoding="utf-8") as f:
     ques = json.load(f)
 
 hits = 0
 
 for i in ques:
 
-    top = keyword_search(i["question"])[:5]
+    top = hybrid_search(i["question"])[:20]
     found = False
 
     for f in top:

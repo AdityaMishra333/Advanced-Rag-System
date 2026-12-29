@@ -1,5 +1,4 @@
 import json
-import re
 import numpy as np
 import string
 from rank_bm25 import BM25Okapi
@@ -37,7 +36,11 @@ def keyword_search(question):
 
     scores = bm25.get_scores(rare_words)
 
-    top = np.argsort(scores)[::-1][:20]
+    top = []
+
+    for i in np.argsort(scores)[::-1][:20]:
+        if scores[i] > 0:
+            top.append(i)
     
 
     return(top)
